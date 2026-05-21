@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: domain-dns-api
+    env: docker
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: ADDR
+        value: ":8080"
+      - key: DNS_SERVERS
+        value: "180.131.144.144,180.131.145.145"
+      - key: DNS_TIMEOUT
+        value: "5s"
+      - key: CHECK_TIMEOUT
+        value: "30s"
+      - key: CONCURRENCY
+        value: "100"
+      - key: MAX_BULK_DOMAINS
+        value: "0"
+      - key: ALLOWED_ORIGINS
+        value: "*"
